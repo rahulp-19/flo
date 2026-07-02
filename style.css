@@ -1,0 +1,514 @@
+/* ==========================================================================
+   CSS Design System - For Nikku's Digital Sunflower Garden
+   ========================================================================== */
+
+   :root {
+    --bg-dark: #06030a;
+    --sunset-top: #10061e;
+    --sunset-mid-1: #2c0e1e;
+    --sunset-mid-2: #521808;
+    --sunset-low: #8a3406;
+    --sunset-glow: #e67300;
+    --sunset-bright: #ffaa00;
+    
+    --gold-primary: #ffb700;
+    --gold-bright: #ffea70;
+    --gold-glow: rgba(255, 183, 0, 0.4);
+    --heart-color: #ff3366;
+    
+    --text-warm: #fff2e6;
+    --text-gold: #ffe082;
+    --text-muted: #cca785;
+    
+    --glass-bg: rgba(18, 9, 4, 0.5);
+    --glass-border: rgba(255, 170, 0, 0.2);
+    --glass-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6);
+    
+    --font-romantic: 'Great Vibes', cursive;
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Outfit', sans-serif;
+  }
+  
+  /* Reset & Core Setup */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-dark);
+    font-family: var(--font-sans);
+    color: var(--text-warm);
+    position: fixed; /* Prevents elastic scrolling on iOS */
+  }
+  
+  /* Utility Classes */
+  .hidden {
+    display: none !important;
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  /* ==========================================================================
+     INTRO TYPEWRITER SCREEN
+     ========================================================================== */
+  
+  .overlay-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-dark);
+    transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .overlay-screen.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+  
+  .overlay-screen:not(.active) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  .intro-content {
+    width: 85%;
+    max-width: 500px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+  }
+  
+  .typewriter-container {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    line-height: 1.6;
+    color: var(--text-warm);
+    min-height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-shadow: 0 0 15px rgba(255, 242, 230, 0.3);
+  }
+  
+  /* Romantic words highlight */
+  .typewriter-container span.accent {
+    font-family: var(--font-romantic);
+    font-size: 2.8rem;
+    color: var(--gold-primary);
+    text-shadow: 0 0 10px var(--gold-glow);
+    display: block;
+    margin-top: 8px;
+  }
+  
+  .vignette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-shadow: inset 0 0 100px rgba(0,0,0,0.9);
+    pointer-events: none;
+  }
+  
+  /* Buttons styling */
+  .btn-glass {
+    padding: 12px 28px;
+    border-radius: 50px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-warm);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: var(--glass-shadow);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: absolute;
+    bottom: 8%;
+  }
+  
+  .btn-glass:hover, .btn-glass:active {
+    background: rgba(255, 183, 0, 0.15);
+    border-color: var(--gold-primary);
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--gold-glow);
+  }
+  
+  .btn-glass.secondary {
+    opacity: 0.6;
+    font-size: 0.8rem;
+    padding: 8px 18px;
+    bottom: 5%;
+  }
+  
+  .btn-glass.secondary:hover {
+    opacity: 1;
+  }
+  
+  /* ==========================================================================
+     GARDEN CONTAINER & BACKGROUNDS
+     ========================================================================== */
+  
+  #garden-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+  }
+  
+  #garden-container.visible {
+    opacity: 1;
+  }
+  
+  .sky-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000000; /* Solid pitch black */
+    z-index: 1;
+  }
+  
+  .sun-glow {
+    display: none !important;
+  }
+  
+  .ambient-overlay {
+    display: none !important;
+  }
+  
+  /* Canvas Element */
+  #garden-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    display: block;
+    cursor: pointer;
+  }
+  
+  /* ==========================================================================
+     INTERACTIVE HUD CONTROLS
+     ========================================================================== */
+  
+  .top-controls {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    display: flex;
+    gap: 12px;
+  }
+  
+  .btn-circle-glass {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-warm);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--glass-shadow);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .btn-circle-glass:hover, .btn-circle-glass:active {
+    background: rgba(255, 183, 0, 0.2);
+    border-color: var(--gold-primary);
+    transform: scale(1.1);
+    box-shadow: 0 0 15px var(--gold-glow);
+  }
+  
+  .btn-circle-glass svg {
+    transition: transform 0.3s ease;
+  }
+  
+  .btn-circle-glass:active svg {
+    transform: scale(0.9);
+  }
+  
+  /* ==========================================================================
+     MESSAGE CARD (ROMANTIC SUNFLOWER MESSAGE)
+     ========================================================================== */
+  
+  .message-card {
+    position: absolute;
+    bottom: 12%;
+    left: 50%;
+    transform: translate(-50%, 0) scale(0.9);
+    width: 85%;
+    max-width: 380px;
+    z-index: 20;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--glass-shadow), inset 0 0 20px rgba(255, 183, 0, 0.05);
+    overflow: hidden;
+  }
+  
+  .message-card.active {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+    pointer-events: all;
+  }
+  
+  .card-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 183, 0, 0.1) 0%, transparent 60%);
+    pointer-events: none;
+    animation: rotateGlow 8s linear infinite;
+  }
+  
+  .card-content {
+    padding: 24px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .card-icon {
+    font-size: 2.2rem;
+    filter: drop-shadow(0 0 8px var(--gold-glow));
+    animation: swayIcon 3s ease-in-out infinite;
+  }
+  
+  .card-content p {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: var(--text-warm);
+    letter-spacing: 0.3px;
+    font-style: italic;
+  }
+  
+  /* ==========================================================================
+     FINAL SURPRISE LETTER
+     ========================================================================== */
+  
+  .surprise-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(6, 3, 10, 0.4) 0%, rgba(6, 3, 10, 0.88) 100%);
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Shift to top on mobile */
+    padding-top: 6vh;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 3s ease-in-out;
+  }
+  
+  .surprise-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+  
+  .surprise-content {
+    width: 90%;
+    max-width: 440px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 15px;
+    border-radius: 24px;
+    background: transparent; /* Floating sky text */
+    box-shadow: none;
+  }
+  
+  .romantic-title {
+    font-family: var(--font-romantic);
+    font-size: 2.6rem;
+    color: var(--gold-primary);
+    margin-bottom: 20px;
+    text-shadow: 0 2px 15px rgba(0, 0, 0, 0.9), 0 0 15px var(--gold-glow);
+  }
+  
+  .letter-body {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    color: var(--text-warm);
+  }
+  
+  .letter-body p {
+    margin-bottom: 10px;
+    opacity: 0;
+    transform: translateY(10px);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+  }
+  
+  .letter-body p.highlight {
+    font-weight: 600;
+    color: var(--text-gold);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95), 0 0 8px rgba(255, 224, 130, 0.3);
+  }
+  
+  .letter-signoff {
+    font-family: var(--font-romantic);
+    margin-bottom: 20px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+  }
+  
+  .letter-signoff .for-nikku {
+    font-size: 2.2rem;
+    color: var(--gold-primary);
+    margin-bottom: 5px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95), 0 0 8px var(--gold-glow);
+  }
+  
+  .letter-signoff .sender {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 8px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+  }
+  
+  /* Replay Button Centering */
+  .surprise-content #replay-btn {
+    position: relative;
+    bottom: auto;
+    margin-top: 10px;
+  }
+  
+  /* Sequenced Fade-In Animations */
+  .surprise-overlay.active .fade-in-line {
+    animation: slideUpFade 1.2s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  
+  .delay-1 { animation-delay: 0.5s; }
+  .delay-2 { animation-delay: 1.8s; }
+  .delay-3 { animation-delay: 3.1s; }
+  .delay-4 { animation-delay: 4.4s; }
+  .delay-5 { animation-delay: 5.8s; }
+  .delay-6 { animation-delay: 7.2s; }
+  
+  /* ==========================================================================
+     INTERACTION TIP
+     ========================================================================== */
+  
+  .interaction-tip {
+    position: absolute;
+    bottom: 3%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0.65;
+    padding: 0 15px;
+    transition: opacity 1s ease;
+  }
+  
+  .interaction-tip.fade-out {
+    opacity: 0;
+  }
+  
+  .interaction-tip p {
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    animation: pulseTip 2.5s ease-in-out infinite;
+  }
+  
+  /* ==========================================================================
+     ANIMATION KEYFRAMES
+     ========================================================================== */
+  
+  @keyframes rotateGlow {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+  
+  @keyframes swayIcon {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(10deg); }
+  }
+  
+  @keyframes slideUpFade {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes pulseTip {
+    0%, 100% { opacity: 0.4; transform: translateY(0); }
+    50% { opacity: 0.9; transform: translateY(-3px); }
+  }
+  
+  
+  
+  /* CSS helper class to hide SVGs */
+  .btn-circle-glass svg.hidden {
+    display: none;
+  }
+  
+  /* Responsive Queries */
+  @media (min-width: 768px) {
+    .typewriter-container {
+      font-size: 2rem;
+    }
+    .typewriter-container span.accent {
+      font-size: 3.5rem;
+    }
+    .romantic-title {
+      font-size: 3.2rem;
+    }
+    .letter-body {
+      font-size: 1.25rem;
+    }
+  }

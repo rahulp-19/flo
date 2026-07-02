@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>For Nikku 🌻</title>
+
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Intro Screen (Typewriter sequence) -->
+  <div id="intro-screen" class="overlay-screen active">
+    <div class="intro-content">
+      <div id="typewriter-text" class="typewriter-container"></div>
+      <button id="skip-button" class="btn-glass secondary">Skip Intro</button>
+    </div>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- Garden Container -->
+  <div id="garden-container" class="hidden">
+    <!-- Sunset sky is rendered here via CSS gradients, and live particles/flowers on the canvas -->
+    <div class="sky-background">
+      <div class="sun-glow"></div>
+      <div class="ambient-overlay"></div>
+    </div>
+
+    <!-- Render layer for sunflowers, particles, butterflies and hearts -->
+    <canvas id="garden-canvas"></canvas>
+
+    <!-- Controls Overlay -->
+    <div class="top-controls">
+      <button id="music-toggle" class="btn-circle-glass" aria-label="Toggle Music">
+        <!-- SVG Play Icon -->
+        <svg id="play-icon" viewBox="0 0 24 24" width="24" height="24">
+          <path fill="currentColor" d="M8 5v14l11-7z" />
+        </svg>
+        <!-- SVG Pause Icon (hidden initially) -->
+        <svg id="pause-icon" class="hidden" viewBox="0 0 24 24" width="24" height="24">
+          <path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Interactive Letter / Romantic Message Pop-up -->
+    <div id="message-card" class="message-card hidden">
+      <div class="card-glow"></div>
+      <div class="card-content">
+        <span class="card-icon">🌻</span>
+        <p id="message-text"></p>
+      </div>
+    </div>
+
+    <!-- Final Surprise Overlay (Fades in on 30s zoom out) -->
+    <div id="surprise-overlay" class="surprise-overlay hidden">
+      <div class="surprise-content">
+        <h2 class="romantic-title">These aren't ordinary flowers.</h2>
+        <div class="letter-body">
+          <p class="fade-in-line delay-1">Every petal...</p>
+          <p class="fade-in-line delay-2">Every animation...</p>
+          <p class="fade-in-line delay-3">Every line of code...</p>
+          <p class="fade-in-line delay-4 highlight">was made with you in mind.</p>
+        </div>
+        <div class="letter-signoff fade-in-line delay-5">
+          <p class="for-nikku">For My Nikku 🌻❤️</p>
+          <p class="sender">Love, Rahul</p>
+        </div>
+        <button id="replay-btn" class="btn-glass primary fade-in-line delay-6">Replay Magic</button>
+      </div>
+    </div>
+
+    <!-- Interactive Bottom Tip (Tap to plant hearts or interact with sunflowers) -->
+    <div id="interaction-tip" class="interaction-tip">
+      <p>Tap a sunflower to read a note, or tap anywhere to send hearts ❤️</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
